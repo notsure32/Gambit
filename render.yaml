@@ -1,0 +1,20 @@
+# Render Blueprint: free web service running the Gambit backend.
+# Deploy: Render dashboard -> New -> Blueprint -> connect the repo containing
+# this file, or New -> Web Service -> Docker with this repo.
+# Free plan notes: sleeps after 15 min idle (~1 min wake), filesystem is
+# ephemeral (server ratings/games reset on sleep/redeploy).
+services:
+  - type: web
+    name: gambit-server
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: GAMBIT_SECRET
+        generateValue: true
+      # Set these in the dashboard when enabling Google login:
+      # - key: GOOGLE_CLIENT_ID
+      # - key: GOOGLE_CLIENT_SECRET
+      # - key: GOOGLE_REDIRECT_URI
+      #   value: https://gambit-server.onrender.com/auth/google/callback
